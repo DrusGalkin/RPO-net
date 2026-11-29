@@ -2,6 +2,8 @@ package main
 
 import (
 	"fmt"
+	"math/rand"
+	"strconv"
 	"time"
 
 	"github.com/gofiber/fiber/v3"
@@ -14,17 +16,14 @@ const MAIL_FROM = "твоя почта"
 const MAIL_TO = "почта кому будем отправлять"
 const PASSWORD = "пароль"
 
+var savedCode string
+
 func main() {
 	app := fiber.New()
 
-	app.Get("/get_code", func(fiber.Ctx) {
+	app.Get("/get_code", func(c fiber.Ctx) error {
+		savedCode = strconv.Itoa(1000 + rand.Intn(9000))
 
-	})
-	app.Post("/confirm", func(fiber.Ctx) {
-
-	})
-
-	for {
 		m := mail.NewMessage()
 		m.SetHeader("From", MAIL_FROM)
 		m.SetHeader("To", MAIL_TO)
@@ -43,11 +42,31 @@ func main() {
 
 		if err := d.DialAndSend(m); err != nil {
 			fmt.Println("Ошибка отпавления!", err)
-		} else {
-			fmt.Println("Письмо отправлено!")
+			return c.Status(500).SendString("Ошибка отправки")
 		}
 
-		time.Sleep(60 * time.Second)
-	}
+		fmt.Println("Письмо отправлено!")
+		time.Sleep(1 * time.Second)
 
+		return c.SendString("Код отправлен на почту!")
+	})
+
+	app.Post("/confirm", func(c fiber.Ctx) error {
+		var req struct {
+			Code string `json:"code"`
+		}
+
+		if err := c.Bind().JSON(&req); err != nil {
+			return c.Status(400).SendString("Неверный формат данных")
+		}
+
+		if req.Code == savedCode && savedCode != "" {
+			savedCode = ""
+			return c.SendString("Код верный! Доступ разрешен.")
+		}
+
+		return c.Status(400).SendString("Неверный код!")
+	})
+
+	app.Listen(":3000")
 }

@@ -3,7 +3,11 @@ module mailsender
 go 1.26.1
 
 require (
-	github.com/gofiber/fiber/v3 v3.7.0 // indirect
+	github.com/gofiber/fiber/v3 v3.7.0
+	gopkg.in/mail.v2 v2.3.1
+)
+
+require (
 	github.com/gofiber/schema v1.9.4 // indirect
 	github.com/gofiber/utils/v2 v2.6.5 // indirect
 	github.com/google/uuid v1.6.0 // indirect
@@ -20,5 +24,4 @@ require (
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
 	gopkg.in/alexcesaro/quotedprintable.v3 v3.0.0-20150716171945-2caba252f4dc // indirect
-	gopkg.in/mail.v2 v2.3.1 // indirect
 )

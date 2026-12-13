@@ -1,0 +1,31 @@
+$ go fmt ./...
+main.go
+main_test.go
+
+exit=0
+
+$ go mod tidy
+
+exit=0
+
+$ go test -v ./...
+=== RUN   TestRealTCPAllowAndDeny
+=== RUN   TestRealTCPAllowAndDeny/allow
+=== RUN   TestRealTCPAllowAndDeny/deny
+--- PASS: TestRealTCPAllowAndDeny (0.00s)
+    --- PASS: TestRealTCPAllowAndDeny/allow (0.00s)
+    --- PASS: TestRealTCPAllowAndDeny/deny (0.00s)
+=== RUN   TestInvalidAllowlist
+--- PASS: TestInvalidAllowlist (0.00s)
+PASS
+ok  	server	1.267s
+
+exit=0
+
+$ go vet ./...
+
+exit=0
+
+$ go build -o C:\Users\gadzh\Documents\Codex\2026-12-02\new-chat\work\lab1-server.exe .
+
+exit=0

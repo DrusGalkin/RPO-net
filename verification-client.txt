@@ -1,0 +1,21 @@
+$ go fmt ./...
+main.go
+
+exit=0
+
+$ go mod tidy
+
+exit=0
+
+$ go test -v ./...
+?   	client	[no test files]
+
+exit=0
+
+$ go vet ./...
+
+exit=0
+
+$ go build -o C:\Users\gadzh\Documents\Codex\2026-12-02\new-chat\work\lab1-client.exe .
+
+exit=0

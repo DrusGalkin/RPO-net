@@ -1,0 +1,26 @@
+Real local FTP integration test; no third-party server used.
+FTP: connect, login, list, get, put, quit. Пути с пробелами заключайте в кавычки.
+> Нет соединения. Выполните connect <host:port>.
+> Неизвестная команда. Доступны: connect, login, list, get, put, quit.
+> Использование: get <remote> [local]
+> Соединение установлено
+> Сначала выполните login <user> <pass>.
+> Ошибка авторизации: 530 "Authentication failed."
+> Авторизация выполнена
+> readme.txt 13
+> Загружено: uploaded.bin
+> Скачано: C:\Users\gadzh\Documents\Codex\2026-12-02\new-chat\work\ftp-integration-_3wjhkco\local\downloaded.bin
+> Не удалось скачать файл; проверьте путь и права: 550 "No such file or directory."
+> Не удалось открыть локальный файл: open C:\Users\gadzh\Documents\Codex\2026-12-02\new-chat\work\ftp-integration-_3wjhkco\local\absent.bin: The system cannot find the file specified.
+> Соединение установлено
+> Авторизация выполнена
+> Не удалось загрузить файл; проверьте права записи: 550 "Not enough privileges."
+> До свидания
+
+PASV operations: 5
+Upload/download bytes: 2599
+SHA256: 6c7e7a8bcf565a200f4175613701da26d7556561929500138683b2936c1bf5b7
+Byte-for-byte equality: PASS
+Missing file cleanup: PASS
+Read-only account upload denied: PASS
+Authentication and CLI errors recovered: PASS

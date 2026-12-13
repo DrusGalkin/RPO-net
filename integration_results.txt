@@ -1,0 +1,7 @@
+Real HTTP listener at 127.0.0.1:3000
+GET /: 200; directory contains hello.txt
+GET /hello.txt: 200; 22 bytes; byte-for-byte equality PASS
+SHA256 source/download: ad60121acdb1596642f28799e576bd6e1a3bb26517e3ece6b8ae1a91a089695a
+GET /documents/example.txt: 200; byte-for-byte equality PASS
+GET /missing.txt: 404; Файл или каталог не найден
+Second instance on occupied port: exit 1; bind error PASS
